@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katla UI: Logo Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Yellowtail&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --basalt:#15181D; --graphite:#2A2F37; --slate:#5C6675; --mist:#8E9AA8;
+    --frost:#D5DCE3; --ice:#EEF2F6; --paper:#F7F9FB; --ember:#FF4A1C; --ember-hi:#FF8A3A;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{font-family:"Manrope",system-ui,sans-serif;background:var(--paper);color:var(--basalt);line-height:1.5}
+  svg{display:block}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .eyebrow{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--basalt);color:var(--ice);padding:72px 0 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:50%;bottom:-420px;width:900px;height:600px;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(255,74,28,.22),rgba(255,74,28,0));pointer-events:none}
+  .hero .eyebrow{color:var(--mist)}
+  .hero h1{font-weight:800;font-size:clamp(40px,6vw,76px);letter-spacing:-.035em;line-height:1;margin:18px 0 18px}
+  .hero h1 span{color:var(--mist);font-weight:500}
+  .hero p.lead{max-width:640px;color:#B7C1CC;font-size:18px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;position:relative;z-index:1}
+  .trio a{display:flex;flex-direction:column;gap:22px;padding:28px;border-radius:var(--radius);background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;transition:background .2s,transform .2s}
+  .trio a:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+  .trio .big{width:96px;height:96px}
+  .trio .meta{display:flex;justify-content:space-between;align-items:end}
+  .trio h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .trio small{color:var(--mist);font-size:13px}
+  .tiny{display:flex;gap:10px;align-items:center}
+  .tiny .px{width:16px;height:16px}
+  .tiny .px32{width:32px;height:32px}
+
+  /* ---------- palette ---------- */
+  section{padding:88px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+  .sec-head h2{font-size:36px;letter-spacing:-.03em;font-weight:800;line-height:1.05;margin-top:10px}
+  .sec-head p{max-width:460px;color:var(--slate)}
+  .palette{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1.4fr;gap:12px}
+  .sw{border-radius:18px;height:168px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;border:1px solid rgba(0,0,0,.05)}
+  .sw b{font-size:15px;display:block}
+  .sw span{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.75}
+
+  /* ---------- concept ---------- */
+  .concept{border-top:1px solid var(--frost)}
+  .concept:nth-of-type(even){background:#fff}
+  .c-title{display:flex;align-items:baseline;gap:20px;margin-bottom:8px}
+  .c-num{font:500 14px "JetBrains Mono",monospace;color:var(--ember)}
+  .c-title h2{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.035em;font-weight:800;line-height:1}
+  .c-tag{color:var(--slate);font-size:19px;margin-bottom:40px}
+  .grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:24px}
+  .card{border-radius:var(--radius);background:var(--ice);position:relative;overflow:hidden}
+  .card.dark{background:var(--basalt);color:var(--ice)}
+  .card.white{background:#fff;border:1px solid var(--frost)}
+  .concept:nth-of-type(even) .card.white{background:var(--paper)}
+  .label{position:absolute;top:16px;left:18px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);z-index:2}
+  .card.dark .label{color:var(--mist)}
+  .stage{aspect-ratio:1/1;display:grid;place-items:center}
+  .stage .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(21,24,29,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(21,24,29,.06) 1px,transparent 1px);
+    background-size:calc(100%/12) calc(100%/12);background-position:center;opacity:0;transition:opacity .25s}
+  .stage.show-grid .gridbg{opacity:1}
+  .stage .hero-mark{width:56%;height:56%;position:relative}
+  .stage .construct{position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none}
+  .stage.show-grid .construct{opacity:1}
+  .grid-toggle{position:absolute;right:16px;top:12px;z-index:3;font:500 11px "JetBrains Mono",monospace;border:1px solid var(--frost);background:#fff;border-radius:99px;padding:6px 10px;cursor:pointer;color:var(--slate)}
+  .grid-toggle[aria-pressed="true"]{background:var(--basalt);color:#fff;border-color:var(--basalt)}
+  .rationale{padding:36px;display:flex;flex-direction:column;gap:22px}
+  .rationale h4{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+  .rationale p{font-size:16.5px;color:var(--graphite)}
+  .rationale ul{list-style:none;display:grid;gap:8px}
+  .rationale li{display:flex;gap:10px;font-size:15px;color:var(--graphite)}
+  .rationale li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:50%;background:var(--ember)}
+  .rationale li.cool::before{background:var(--mist)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+  .row{display:grid;gap:24px;margin-top:24px}
+  .r-lockups{grid-template-columns:1.25fr 1fr}
+  .lk-card{min-height:260px;display:grid;place-items:center;padding:40px}
+  .stackpair{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+  .stackpair .lk-card{min-height:118px}
+
+  .variants{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+  .v{border-radius:18px;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;padding:18px}
+  .v .m{width:46%}
+  .v .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+  .v.on-dark .cap{color:var(--mist)}
+  .v .lk{font-size:15px}
+
+  /* contexts */
+  .ctx-title{margin:56px 0 18px;display:flex;justify-content:space-between;align-items:end}
+  .ctx-title h3{font-size:22px;letter-spacing:-.02em;font-weight:700}
+  .ctx{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .ctx > .card{min-height:300px}
+
+  /* favicon */
+  .fav{padding:56px 28px 28px;display:flex;flex-direction:column;gap:26px}
+  .chrome{background:#DDE3E9;border-radius:14px 14px 0 0;padding:10px 12px 0;display:flex;gap:6px;align-items:end}
+  .chrome .dots{display:flex;gap:6px;padding:0 8px 12px}
+  .chrome .dots i{width:10px;height:10px;border-radius:50%;background:#B8C1CA;display:block}
+  .tab{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:9px 14px;border-radius:10px 10px 0 0;width:200px;color:var(--slate);white-space:nowrap;overflow:hidden}
+  .tab.active{background:#fff;color:var(--basalt)}
+  .tab .f{width:16px;height:16px;flex:none}
+  .tab .ph{width:16px;height:16px;border-radius:4px;background:#C4CCD4;flex:none}
+  .urlbar{background:#fff;padding:8px 12px 12px;border-radius:0 0 14px 14px;border:1px solid #DDE3E9;border-top:0}
+  .urlbar div{background:var(--ice);border-radius:8px;padding:7px 12px;font:12px "JetBrains Mono",monospace;color:var(--slate)}
+  .sizes{display:flex;gap:28px;align-items:end;flex-wrap:wrap}
+  .sizes figure{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .sizes figcaption{font:11px "JetBrains Mono",monospace;color:var(--slate)}
+  .sizes .pair{display:flex;gap:6px;align-items:center}
+  .sizes .pair span{display:grid;place-items:center;padding:6px;border-radius:8px}
+  .sizes .pair span.d{background:var(--basalt)}
+  .sizes .pair span.l{background:#fff;border:1px solid var(--frost)}
+
+  /* dark header mock */
+  .app-dark{background:#0E1014;color:var(--ice);display:flex;flex-direction:column}
+  .app-dark header{display:flex;align-items:center;gap:18px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .app-dark nav{display:flex;gap:14px;font-size:12.5px;color:#9BA6B3}
+  .app-dark nav b{color:var(--ice);font-weight:600}
+  .app-dark .sp{flex:1}
+  .search{font-size:12px;color:#7E8A97;border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;display:flex;gap:14px;white-space:nowrap}
+  .search kbd{font:11px "JetBrains Mono",monospace;color:#9BA6B3}
+  .btn{white-space:nowrap;font-size:12.5px;font-weight:600;border-radius:99px;padding:7px 14px;background:var(--ice);color:var(--basalt)}
+  .app-dark .body{padding:44px 26px;position:relative;flex:1}
+  .app-dark .body::before{content:"";position:absolute;left:-60px;bottom:-160px;width:420px;height:260px;background:radial-gradient(closest-side,rgba(255,74,28,.18),transparent)}
+  .badge{display:inline-flex;align-items:center;gap:7px;font:500 11px "JetBrains Mono",monospace;color:#B7C1CC;border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:5px 10px}
+  .badge i{width:6px;height:6px;border-radius:50%;background:var(--ember);display:block}
+  .app-dark h5{font-size:30px;letter-spacing:-.03em;line-height:1.08;margin:16px 0 10px;font-weight:700;max-width:380px}
+  .app-dark p{color:#8E9AA8;font-size:13.5px;max-width:360px}
+
+  /* light docs mock */
+  .docs{background:#fff;border:1px solid var(--frost);display:grid;grid-template-rows:auto 1fr}
+  .docs header{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--ice)}
+  .docs header .ver{font:11px "JetBrains Mono",monospace;color:var(--slate);background:var(--ice);padding:3px 8px;border-radius:6px}
+  .docs header nav{display:flex;gap:16px;font-size:12.5px;color:var(--slate);margin-left:auto}
+  .docs .main{display:grid;grid-template-columns:150px 1fr}
+  .docs aside{border-right:1px solid var(--ice);padding:18px 16px;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--slate)}
+  .docs aside b{font:500 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-top:6px}
+  .docs aside .on{color:var(--basalt);font-weight:700;position:relative}
+  .docs aside .on::before{content:"";position:absolute;left:-16px;top:2px;bottom:2px;width:2px;background:var(--ember);border-radius:2px}
+  .docs article{padding:22px 26px}
+  .docs article h6{font-size:24px;letter-spacing:-.025em;font-weight:800;margin-bottom:6px}
+  .docs article p{font-size:13px;color:var(--slate);margin-bottom:16px}
+  .demo{border:1px solid var(--ice);border-radius:14px;padding:22px;display:flex;gap:10px;background:var(--paper)}
+  .demo span{font-size:12px;font-weight:600;border-radius:10px;padding:8px 14px}
+  .demo .p{background:var(--basalt);color:#fff}
+  .demo .s{background:#fff;border:1px solid var(--frost)}
+  .demo .g{color:var(--slate)}
+  .code{margin-top:12px;background:var(--basalt);color:#C9D2DB;border-radius:12px;padding:12px 14px;font:12px "JetBrains Mono",monospace}
+  .code em{color:var(--ember-hi);font-style:normal}
+
+  /* package mock */
+  .pkg{padding:56px 28px 28px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+  .npm{background:#fff;border:1px solid var(--frost);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .npm .top{display:flex;gap:12px;align-items:center}
+  .npm .ic{width:48px;height:48px;flex:none}
+  .npm h6{font:600 15px "JetBrains Mono",monospace}
+  .npm small{font-size:12px;color:var(--slate)}
+  .npm .cmd{font:12px "JetBrains Mono",monospace;background:var(--ice);border-radius:8px;padding:8px 10px;color:var(--graphite)}
+  .npm .stats{display:flex;gap:16px;font-size:11.5px;color:var(--slate)}
+  .figma{background:#2C2C2C;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px;color:#E6E6E6}
+  .figma .thumb{aspect-ratio:16/10;border-radius:8px;background:var(--ice);display:grid;place-items:center;position:relative;overflow:hidden}
+  .figma .thumb .tm{width:30%}
+  .figma .thumb::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:70%;background:radial-gradient(closest-side,rgba(255,74,28,.16),transparent)}
+  .figma .fcap{display:flex;gap:10px;align-items:center;padding:2px 4px 4px;font-size:12px}
+  .figma .fcap .fi{width:22px;height:22px}
+  .figma .fcap small{display:block;color:#9A9A9A;font-size:11px}
+  .avatars{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding-top:4px}
+  .avatars .av{width:52px;height:52px;border-radius:50%;background:var(--basalt);display:grid;place-items:center}
+  .avatars .av.l{background:#fff;border:1px solid var(--frost)}
+  .avatars .av .m{width:58%}
+  .avatars .appi{width:56px;height:56px}
+  .avatars small{font-size:12px;color:var(--slate)}
+
+  /* assets */
+  .assets{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .assets .eyebrow{margin-right:8px}
+  .dl{font:500 12px "JetBrains Mono",monospace;padding:9px 14px;border-radius:99px;border:1px solid var(--frost);background:#fff;color:var(--basalt);cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:border-color .15s,background .15s}
+  .dl:hover{border-color:var(--basalt)}
+  .dl i{width:8px;height:8px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.15)}
+
+  /* lockups */
+  .lockup{display:inline-flex;align-items:center;gap:.36em;line-height:1;white-space:nowrap}
+  .lockup .lm{width:1.18em;height:1.18em;flex:none}
+  .lockup.v{flex-direction:column;gap:.42em;aspect-ratio:auto;padding:0;border-radius:0}
+  .lockup.v .lm{width:1.9em;height:1.9em}
+  .wm{color:var(--wm);font-size:1em}
+  .wm em{font-style:normal;color:var(--wm2)}
+  .wm-a{font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:-.035em}
+  .wm-a em{font-weight:500;letter-spacing:.02em;margin-left:.26em}
+  .wm-b{font-family:"Yellowtail",cursive;font-weight:400;letter-spacing:0;display:inline-flex;align-items:center}
+  .wm-b .sl{display:inline-block;position:relative;font-size:1.12em;padding-bottom:.06em}
+  .wm-b .swash{position:absolute;left:.4em;right:-.18em;bottom:-.1em;height:.22em;width:auto;fill:var(--wm2);display:block}
+  .wm-b .kg{display:inline-block;height:.86em;width:.905em;overflow:visible;vertical-align:-.1em;margin-right:-.1em}
+  .wm-b em{font-family:"Outfit",sans-serif;font-style:normal;transform:skewX(-12deg);font-size:.5em;font-weight:700;letter-spacing:.06em;border:.15em solid var(--wm2);border-radius:99px;padding:.22em .62em .2em;margin-left:.5em;position:relative;top:.06em}
+  .wm-c{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;letter-spacing:-.04em}
+  .wm-c{--dot:var(--ember)}
+  .wm-c em{font-weight:400;margin-left:.08em;letter-spacing:-.02em}
+  .wm-c .tittle{display:inline-block;width:0;height:0;position:relative;vertical-align:baseline}
+  .wm-c .tittle::after{content:"";position:absolute;width:.13em;height:.13em;border-radius:50%;background:var(--dot);left:-.1315em;bottom:.625em}
+
+  /* strata refinement */
+  .refine{margin-top:56px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{border-radius:18px;background:#fff;border:1px solid var(--frost);overflow:hidden;display:flex;flex-direction:column}
+  .concept:nth-of-type(even) .step{background:var(--paper)}
+  .step.pick{border-color:var(--basalt);box-shadow:0 0 0 1px var(--basalt)}
+  .step .big{padding:30px 30px 18px;position:relative}
+  .step .big > div{width:62%;margin:0 auto}
+  .step .tag{position:absolute;top:12px;left:14px;font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .step.pick .tag{color:var(--ember)}
+  .step .sm{display:flex;align-items:end;justify-content:center;gap:12px;padding:12px;background:var(--basalt)}
+  .step .sm span{display:block}
+  .step .txt{padding:14px 16px 18px;font-size:13.5px;color:var(--graphite)}
+  .step .txt b{display:block;font-size:14.5px;color:var(--basalt);margin-bottom:4px}
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .detail .card{min-height:220px;display:grid;place-items:center;padding:44px 28px 28px}
+  .detail p{font-size:13.5px;color:var(--slate);max-width:360px;text-align:center;margin-top:14px}
+
+  /* compare */
+  .compare{display:grid;grid-template-columns:180px repeat(3,1fr);border-radius:var(--radius);overflow:hidden;border:1px solid var(--frost);background:#fff}
+  .compare > div{padding:22px;border-bottom:1px solid var(--ice);border-right:1px solid var(--ice);display:flex;align-items:center;gap:14px;font-size:14px}
+  .compare > div:nth-child(4n){border-right:0}
+  .compare .rh{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .compare .ch{font-weight:700;font-size:15px}
+  .compare .dk{background:var(--basalt)}
+  .score{display:flex;gap:4px}
+  .score i{width:18px;height:6px;border-radius:3px;background:var(--frost);display:block}
+  .score i.on{background:var(--basalt)}
+  .score i.hot{background:var(--ember)}
+  footer{padding:48px 0 64px;color:var(--slate);font-size:13px;border-top:1px solid var(--frost)}
+
+  @media (max-width:980px){
+    .trio,.grid2,.r-lockups,.ctx,.split{grid-template-columns:1fr}
+    .variants{grid-template-columns:repeat(2,1fr)}
+    .palette{grid-template-columns:1fr 1fr 1fr}
+    .compare{grid-template-columns:120px repeat(3,1fr)}
+    .pkg{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Katla UI · Brand exploration · Round 2: smooth forms</div>
+    <h1>Calm surface.<br><span>Heat underneath.</span></h1>
+    <p class="lead">Three logo directions for Katla UI, the design system named after the volcano hidden beneath Mýrdalsjökull. Each one pairs a still, polished outer form with a warm core that moves upward, and each is built from soft, continuous curves rather than hard geometry.</p>
+    <div class="trio" id="trio"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Shared foundation</div><h2>Glacial neutrals,<br>one ember.</h2></div>
+      <p>All three directions share this palette. Ember is the heat beneath the ice: it shows up in the core of the mark and almost nowhere else. The magma gradient is only used in the full-colour mark, and every mark also works as a single flat colour.</p>
+    </div>
+    <div class="palette">
+      <div class="sw" style="background:var(--basalt);color:var(--ice)"><b>Basalt</b><span>#15181D</span></div>
+      <div class="sw" style="background:var(--graphite);color:var(--ice)"><b>Graphite</b><span>#2A2F37</span></div>
+      <div class="sw" style="background:var(--slate);color:var(--ice)"><b>Slate</b><span>#5C6675</span></div>
+      <div class="sw" style="background:var(--frost)"><b>Frost</b><span>#D5DCE3</span></div>
+      <div class="sw" style="background:var(--ice)"><b>Ice</b><span>#EEF2F6</span></div>
+      <div class="sw" style="background:linear-gradient(0deg,#E5310E,#FF8A3A);color:#fff"><b>Ember → Magma</b><span>#FF4A1C · #E5310E → #FF8A3A</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="concepts"></main>
+
+<section style="border-top:1px solid var(--frost)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Side by side</div><h2>How they compare</h2></div>
+      <p>A quick read on how each direction scores against the brief. The ratings are a starting point for discussion, not a verdict.</p>
+    </div>
+    <div class="compare" id="compare"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <span>Katla UI logo exploration · marks drawn on a 64-unit grid with round caps and continuous curves.</span>
+    <span class="mono">Downloaded wordmark SVGs use live text (Manrope, Outfit, Plus Jakarta Sans). Convert to outlines before production.</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   Mark geometry. Everything is drawn in a 64 × 64 viewBox.
+   ========================================================= */
+const C = {
+  basalt:'#15181D', slate:'#5C6675', mist:'#8E9AA8', ice:'#EEF2F6',
+  ember:'#FF4A1C', midDark:'#5C6675', midLight:'#A3AEBB'
+};
+
+// colour roles per variant
+function roles(v){
+  switch(v){
+    case 'color':      return {top:C.basalt, mid:C.slate,    core:'GRAD', word:C.basalt, word2:'#6B7584'};
+    case 'color-dark': return {top:C.ice,    mid:C.midLight, core:'GRAD', word:C.ice,    word2:'#8E9AA8'};
+    case 'mono-dark':  return {top:C.basalt, mid:C.basalt,   core:C.basalt, word:C.basalt, word2:C.basalt};
+    case 'mono-light': return {top:C.ice,    mid:C.ice,      core:C.ice,    word:C.ice,    word2:C.ice};
+    case 'single':     return {top:C.ember,  mid:C.ember,    core:C.ember,  word:C.ember,  word2:C.ember};
+  }
+}
+
+// Concept C: Strata. A silhouette cut by two soft lines into ice / rock / magma.
+// Each cut runs edge to edge (x 0 → 64); the layer below a cut is that path + 'V64H0Z'.
+const SIL = {
+  drop:'M29.5 7.5C30.7 5.5 33.3 5.5 34.5 7.5C41 18 52 28 52 42C52 53 43 60 32 60C21 60 12 53 12 42C12 28 23 18 29.5 7.5Z',
+  // soft peak: rounded crown, flared shoulders, squircle-like base corners
+  peak:'M32 6C37 6 40 10 43 16C47 24 53 33 53 44C53 53 47 59 39 59H25C17 59 11 53 11 44C11 33 17 24 21 16C24 10 27 6 32 6Z'
+};
+const CUT = {
+  waveHi:'M0 30C14 24 22 34 34 29C44 25 52 22 64 26',
+  waveLo:'M0 46C14 40 24 49 36 44C46 40 54 38 64 41',
+  cap:   'M0 31C14 25 24 32 36 27C46 23 54 21 64 23',          // thin ice cap, rising right
+  dome:  'M0 56C12 56 22 42 35 42C47 42 54 50 64 50'           // magma pushing up, crest off-centre
+};
+const STRATA = {
+  c0:{sil:'drop', cuts:['waveHi','waveLo'], gap:5},            // round 2 original
+  c1:{sil:'drop', cuts:['waveHi','dome'],   gap:5.5},          // pressure core only
+  c2:{sil:'peak', cuts:['waveHi','waveLo'], gap:5.5},          // new silhouette only
+  c: {sil:'peak', cuts:['cap','dome'],      gap:5.5}           // refined (recommended)
+};
+
+// Concept B: Flow K. A thick, slanted script K in the spirit of modern racing scripts:
+// heavy downstrokes, tapered entries and exits, one continuous looped arm and leg.
+// Strokes are drawn as calligraphic "brush" outlines: a cubic spine + a width profile.
+function brush(segs, stops, N=28){
+  const L=[], R=[], tot=segs.length*N;
+  const wAt = t => { for (let i=0;i<stops.length-1;i++){ const [a,wa]=stops[i], [b,wb]=stops[i+1];
+    if (t<=b){ const u=(t-a)/(b-a), s=(1-Math.cos(Math.PI*u))/2; return wa+(wb-wa)*s; } } return stops[stops.length-1][1]; };
+  segs.forEach((s,si)=>{ const [p0,p1,p2,p3]=s;
+    for (let i=(si?1:0); i<=N; i++){ const t=i/N, mt=1-t;
+      const x=mt*mt*mt*p0[0]+3*mt*mt*t*p1[0]+3*mt*t*t*p2[0]+t*t*t*p3[0];
+      const y=mt*mt*mt*p0[1]+3*mt*mt*t*p1[1]+3*mt*t*t*p2[1]+t*t*t*p3[1];
+      let dx=3*mt*mt*(p1[0]-p0[0])+6*mt*t*(p2[0]-p1[0])+3*t*t*(p3[0]-p2[0]);
+      let dy=3*mt*mt*(p1[1]-p0[1])+6*mt*t*(p2[1]-p1[1])+3*t*t*(p3[1]-p2[1]);
+      const l=Math.hypot(dx,dy)||1; dx/=l; dy/=l; const w=wAt((si*N+i)/tot)/2;
+      L.push([x-dy*w, y+dx*w]); R.push([x+dy*w, y-dx*w]); } });
+  const f=p=>p[0].toFixed(2)+' '+p[1].toFixed(2), we=(wAt(1)/2).toFixed(2), ws=(wAt(0)/2).toFixed(2);
+  return 'M'+L.map(f).join('L')+`A${we} ${we} 0 0 0 `+f(R[R.length-1])+'L'+R.reverse().map(f).join('L')+`A${ws} ${ws} 0 0 0 `+f(L[0])+'Z';
+}
+const SPINE = {
+  entry:[[[5,28],[10,16.5],[25,7],[38.5,6.5]]],
+  stem: [[[38.5,6.5],[34.5,19.5],[28.5,37],[24,50]],[[24,50],[22,56.5],[15.5,59],[9.5,55]]],
+  arm:  [[[58,8],[51.5,9.5],[44,16.5],[40,25.5]],[[40,25.5],[38,30],[40,34],[44,32.5]]],
+  leg:  [[[44,32.5],[48,36.5],[47,45],[50,50.5]],[[50,50.5],[52.5,55.5],[57.5,56],[61.5,49]]]
+};
+const PROFILE = {
+  entry:[[0,2.4],[1,5.5]],
+  stem: [[0,6.5],[.25,12.5],[.6,12],[1,3]],
+  arm:  [[0,2.8],[.45,9.5],[.8,6],[1,3.2]],
+  leg:  [[0,3.4],[.45,11],[.8,7.5],[1,2.8]]
+};
+const SK = Object.fromEntries(Object.keys(SPINE).map(k => [k, brush(SPINE[k], PROFILE[k])]));
+// monoline steps (uniform round strokes)
+const MONO = {
+  b1:{skew:true, stem:'M17 12V52', leg:'M31 37C38 40 43 45 47 52', arm:'M29 34C37 31 43.5 24 47 12', w:9},
+  b2:{stem:'M31 8C27.5 21 23.5 37 19.5 52', leg:'M39.5 34.5C43 37.5 43.5 44 46 49C48 53 51.5 55 56 52', arm:'M55 10C47 14 40 21 36 28C33.5 32.5 35.5 35.5 39.5 34.5', w:9.5}
+};
+const FLOWK = { b1:1, b2:1, b3:{entry:false}, b:{entry:true} };
+function flowKBody(key, top, core){
+  const m = MONO[key];
+  if (m){
+    const st = (d,c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${m.w}" stroke-linecap="round"/>`;
+    const g = st(m.stem,top)+st(m.leg,top)+st(m.arm,core);
+    return m.skew ? `<g transform="translate(9 0) skewX(-14)">${g}</g>` : g;
+  }
+  const s = FLOWK[key];
+  return (s.entry ? `<path d="${SK.entry}" fill="${top}"/>` : '') +
+    `<path d="${SK.stem}" fill="${top}"/><path d="${SK.leg}" fill="${top}"/><path d="${SK.arm}" fill="${core}"/>`;
+}
+// the same K as a glyph for the wordmark (viewBox height = glyph height)
+function kGlyph(color){
+  return `<svg class="kg" viewBox="3.5 4 60 57" aria-hidden="true">${flowKBody('b', color, color)}</svg>`;
+}
+
+let uid = 0;
+function mark(concept, variant, {cls='', exportMode=false} = {}){
+  const id = exportMode ? 'k' : 'k' + (++uid);
+  const r = roles(variant);
+  const grad = r.core === 'GRAD';
+  const core = grad ? `url(#g-${id})` : r.core;
+  const defs = [];
+  if (grad) defs.push(`<linearGradient id="g-${id}" x1="0" y1="58" x2="0" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E5310E"/><stop offset="1" stop-color="#FF8A3A"/></linearGradient>`);
+  let body = '';
+
+  if (concept === 'a'){
+    // Subglacial: an ice arch resting over a rising ember core
+    body =
+      `<path d="M15.5 50V36C15.5 24 22.9 14.5 32 14.5S48.5 24 48.5 36V50" fill="none" stroke="${r.top}" stroke-width="11" stroke-linecap="round"/>`+
+      `<ellipse cx="32" cy="38" rx="7.5" ry="9" fill="${core}"/>`;
+  }
+  if (FLOWK[concept]){
+    body = flowKBody(concept, r.top, core);
+  }
+  if (STRATA[concept]){
+    // Strata: one silhouette, two soft cuts, three layers (ice / rock / magma)
+    const s = STRATA[concept], sil = SIL[s.sil], [a, b] = s.cuts.map(n => CUT[n]);
+    defs.push(
+      `<mask id="m-${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/>`+
+      `<path d="${a}" fill="none" stroke="#000" stroke-width="${s.gap}"/><path d="${b}" fill="none" stroke="#000" stroke-width="${s.gap}"/></mask>`+
+      `<clipPath id="cm-${id}"><path d="${a}V64H0Z"/></clipPath><clipPath id="cb-${id}"><path d="${b}V64H0Z"/></clipPath>`);
+    body =
+      `<g mask="url(#m-${id})"><path d="${sil}" fill="${r.top}"/>`+
+      `<path d="${sil}" fill="${r.mid}" clip-path="url(#cm-${id})"/>`+
+      `<path d="${sil}" fill="${core}" clip-path="url(#cb-${id})"/></g>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="${cls}" aria-hidden="true">${defs.length?`<defs>${defs.join('')}</defs>`:''}${body}</svg>`;
+}
+
+// construction overlays (shown with the grid toggle)
+const construct = {
+  a:`<circle cx="32" cy="36" r="16.5" /><circle cx="32" cy="38" r="9"/><line x1="15.5" y1="0" x2="15.5" y2="64"/><line x1="48.5" y1="0" x2="48.5" y2="64"/><line x1="0" y1="50" x2="64" y2="50"/>`,
+  b:`<path d="M5 28C10 16.5 25 7 38.5 6.5"/><path d="M38.5 6.5C34.5 19.5 28.5 37 24 50C22 56.5 15.5 59 9.5 55"/><path d="M58 8C51.5 9.5 44 16.5 40 25.5C38 30 40 34 44 32.5"/><path d="M44 32.5C48 36.5 47 45 50 50.5C52.5 55.5 57.5 56 61.5 49"/><line x1="0" y1="6.5" x2="64" y2="6.5"/><line x1="0" y1="56" x2="64" y2="56"/><line x1="42" y1="0" x2="24" y2="64" />`,
+  c:`<path d="${CUT.cap}"/><path d="${CUT.dome}"/><circle cx="35" cy="58" r="16"/><line x1="0" y1="59" x2="64" y2="59"/><line x1="32" y1="0" x2="32" y2="64"/><line x1="11" y1="0" x2="11" y2="64"/><line x1="53" y1="0" x2="53" y2="64"/>`
+};
+
+// superellipse (squircle) path, n≈5 gives an iOS-like icon corner
+function squircle(s=64, n=5, steps=96){
+  const a=s/2, pts=[];
+  for(let i=0;i<steps;i++){
+    const t=i/steps*Math.PI*2, c=Math.cos(t), si=Math.sin(t);
+    pts.push(`${(a+a*Math.sign(c)*Math.abs(c)**(2/n)).toFixed(2)} ${(a+a*Math.sign(si)*Math.abs(si)**(2/n)).toFixed(2)}`);
+  }
+  return 'M'+pts.join('L')+'Z';
+}
+const SQ = squircle();
+function appIcon(concept, bg='dark'){
+  const fill = bg==='dark' ? C.basalt : bg==='ember' ? C.ember : '#FFFFFF';
+  const v    = bg==='dark' ? 'color-dark' : bg==='ember' ? 'mono-light' : 'color';
+  const inner = mark(concept, v).replace('<svg ', '<svg x="12" y="12" width="40" height="40" ');
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${SQ}" fill="${fill}" ${bg==='light'?'stroke="#D5DCE3" stroke-width="1"':''}/>${inner}</svg>`;
+}
+
+/* ---------- wordmark & lockups ---------- */
+// tapered racing underline for the Flow K wordmark (0..100 × 0..10)
+const SWASH = 'M0 8.2C28 8.6 64 5.4 100 0C72 8.6 36 12.4 3 10.4C1.4 10.3 0 9.6 0 8.2Z';
+const wordHTML = {
+  a:`<span class="wm wm-a">Katla<em>UI</em></span>`,
+  b:`<span class="wm wm-b"><span class="sl">${kGlyph("currentColor")}atla<svg class="swash" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="${SWASH}"/></svg></span><em>UI</em></span>`,
+  // dotless ı + custom round tittle that carries the ember accent
+  c:`<span class="wm wm-c">katla<em>uı<b class="tittle"></b></em></span>`
+};
+function lockup(concept, variant, layout='h', size=40){
+  const r = roles(variant);
+  const dot = r.core === 'GRAD' ? C.ember : r.word2;
+  return `<span class="lockup ${layout==='v'?'v':''}" style="font-size:${size}px;--wm:${r.word};--wm2:${r.word2};--dot:${dot}">${mark(concept, variant, {cls:'lm'})}${wordHTML[concept]}</span>`;
+}
+
+/* ---------- concept content ---------- */
+const concepts = [
+  {
+    key:'a', num:'01', name:'Subglacial',
+    tag:'A smooth ice arch resting over a warm core that rises inside it.',
+    font:'Manrope ExtraBold / Medium',
+    summary:'Ice cap over a glowing core',
+    rationale:'The arch is Mýrdalsjökull: one continuous, even stroke that sits calm and protective over the landscape. Under it, an ember core swells upward, slightly taller than it is wide, like pressure building beneath the glacier. The mark reads as something held, controlled and ready.',
+    katla:['The cool outer arch is the glacier; the warm egg-shaped core is the magma chamber below','The core sits off-centre toward the top of the arch, so the form looks like it is still rising','Nothing touches: the clear gap between ice and core is the tension that gives the mark its energy'],
+    system:['A container with content inside it, the most basic component pattern there is','One stroke weight and one radius throughout, so the mark feels built from a single token set','Two simple forms that hold up at 16 px as a dot inside an arch'],
+    scores:{small:5, ownable:3, motion:3, system:4}
+  },
+  {
+    key:'b', num:'02', name:'Flow K',
+    tag:'A thick, slanted script K written in one confident motion, with heat in the arm.',
+    font:'Yellowtail for “atla”, with the script K as a custom glyph, a racing underline swash and a slanted Outfit “UI” pill',
+    summary:'Racing-script K',
+    rationale:'The K is written, not built. A thin lead-in flourish sweeps up from the left and turns into a heavy downstroke for the stem, which ends in a small curl. The arm drops in from the top right in ember, loops at the junction and runs straight on into the leg, which kicks out at the end. The thick-thin rhythm and the strong forward slant give it the speed of a modern racing script, while the smooth, tapered outlines keep it polished.',
+    katla:['The heavy stem is the mountain’s weight: grounded and calm','The ember arm is the only warm stroke: heat surfacing through the letter','Arm and leg are one continuous stroke, so the energy never stops moving'],
+    system:['One K across the mark, the wordmark glyph and the monogram','Every stroke is drawn from a spine plus a width profile, so the system is repeatable','The slanted “UI” pill borrows the shape of a tag or chip component'],
+    scores:{small:4, ownable:5, motion:5, system:4}
+  },
+  {
+    key:'c', num:'03', name:'Strata',
+    tag:'A soft peak in three layers: a glacier cap, a band of rock, and magma pressing up from below.',
+    font:'Plus Jakarta Sans Bold / Regular, set lowercase, with an ember tittle on the “ı”',
+    summary:'Layered peak: ice, rock, magma',
+    rationale:'One calm silhouette with a rounded crown and soft, squircle-like base corners, cut into three layers. The top cut drifts upward from left to right, so the ice cap sits like a glacier. The lower cut bulges up into a dome, a magma chamber pushing against the rock, with its crest set slightly right of centre so the mark leans toward movement. The ember layer stays the smallest of the three: heat beneath the ice, not on top of it.',
+    katla:['A cross-section of a glacier-capped volcano, told through layers instead of a drawn mountain','The domed lower cut shows pressure building from below, the core idea of the brand','The ember tittle on the “ı” in the wordmark carries the same small spark of heat'],
+    system:['Three layers map to the system: tokens at the base, components in the middle, products on top','Separate pieces that fit together precisely, which is what a design system is','Wider 5.5-unit cuts keep all three layers distinct at 16 px, even in a single colour'],
+    scores:{small:4, ownable:5, motion:5, system:5}
+  }
+];
+
+/* ---------- render ---------- */
+const $ = s => document.querySelector(s);
+
+$('#trio').innerHTML = concepts.map(c => `
+  <a href="#c-${c.key}">
+    <div class="big">${mark(c.key,'color-dark')}</div>
+    <div class="meta">
+      <div><small class="mono">${c.num}</small><h3>${c.name}</h3><small>${c.summary}</small></div>
+      <div class="tiny" title="Actual size: 16 px and 32 px">
+        <span class="px">${mark(c.key,'color-dark')}</span><span class="px32">${mark(c.key,'color-dark')}</span>
+      </div>
+    </div>
+  </a>`).join('');
+
+const REFINE = {
+ c:{title:'Refinement: from drop to peak', pick:'c', steps:[
+    ['c0','Round 2','The original drop','Clear layers, but the pointed teardrop reads as water or oil more than as something volcanic.'],
+    ['c1','Step 1','Pressure core','The lower cut becomes a dome, so the magma visibly pushes up into the rock.'],
+    ['c2','Step 2','Soft peak','A rounded crown and soft base corners replace the teardrop and give the mark a calmer stance.'],
+    ['c','Refined','Peak + pressure','A thin glacier cap, a rock band and a smaller ember dome, with 5.5-unit cuts for 16 px.']
+  ]},
+ b:{title:'Iteration: from monoline to racing script', pick:'b', steps:[
+    ['b1','Step 1','Italic monoline','The round-2 K, slanted 14°. Faster, but still drawn rather than written.'],
+    ['b2','Step 2','Looped script','Arm and leg become one written stroke with a loop at the junction and a kick-out at the end.'],
+    ['b3','Step 3','Brush contrast','Heavy downstrokes with thin, tapered entries and exits: the thick-thin rhythm of a racing script.'],
+    ['b','Refined','Racing script K','A lead-in flourish sweeps up into the stem like the first stroke of a signature. Ember stays on the arm.']
+  ]}
+};
+function refineHTML(key){
+  const R = REFINE[key], steps = R.steps;
+  return `
+    <div class="refine">
+      <div class="ctx-title"><h3>${R.title}</h3><span class="eyebrow">Each step changes one thing</span></div>
+      <div class="steps">
+        ${steps.map(([k,tag,title,txt])=>`
+          <div class="step ${k===R.pick?'pick':''}">
+            <div class="big"><span class="tag">${tag}</span><div>${mark(k,'color')}</div></div>
+            <div class="sm">
+              <span style="width:16px;height:16px">${mark(k,'color-dark')}</span>
+              <span style="width:24px;height:24px">${mark(k,'color-dark')}</span>
+              <span style="width:32px;height:32px">${mark(k,'color-dark')}</span>
+              <span style="width:16px;height:16px">${mark(k,'mono-light')}</span>
+              <span style="width:16px;height:16px">${mark(k,'single')}</span>
+            </div>
+            <div class="txt"><b>${title}</b>${txt}</div>
+          </div>`).join('')}
+      </div>
+      <div class="detail">${key==='b' ? flowKDetail() : `
+        <div class="card white"><span class="label">Wordmark detail · the ember tittle</span>
+          <div style="text-align:center">
+            <span style="font-size:96px;--wm:${C.basalt};--wm2:#6B7584">${wordHTML.c}</span>
+            <p>The “i” in “ui” is drawn dotless, with a round tittle in ember: the same heat as the core of the mark. In mono and single-colour versions it takes the wordmark colour.</p>
+          </div>
+        </div>
+        <div class="card dark"><span class="label">Layer logic</span>
+          <div style="display:flex;gap:28px;align-items:center">
+            <div style="width:150px">${mark('c','color-dark')}</div>
+            <ul style="list-style:none;display:grid;gap:16px;font-size:14px;color:#B7C1CC">
+              <li><b style="color:var(--ice)">Ice cap</b><br>Products: the calm surface teams ship</li>
+              <li><b style="color:var(--mist)">Rock band</b><br>Components: the structure in between</li>
+              <li><b style="color:var(--ember)">Magma core</b><br>Tokens: the energy everything is built on</li>
+            </ul>
+          </div>
+        </div>`}
+      </div>
+    </div>`;
+}
+
+function flowKDetail(){
+  return `
+        <div class="card white"><span class="label">Wordmark detail · script K + racing swash</span>
+          <div style="text-align:center">
+            <span style="font-size:84px;--wm:${C.basalt};--wm2:#6B7584">${wordHTML.b}</span>
+            <p>The K in the wordmark is the mark itself, used as a glyph. “atla” is set in a heavy connected script, underlined by a tapered swash, and the “UI” pill leans with it.</p>
+          </div>
+        </div>
+        <div class="card dark"><span class="label">Stroke anatomy</span>
+          <div style="display:flex;gap:28px;align-items:center">
+            <div style="width:150px">${mark('b','color-dark')}</div>
+            <ul style="list-style:none;display:grid;gap:14px;font-size:14px;color:#B7C1CC">
+              <li><b style="color:var(--ice)">Lead-in + stem</b><br>A thin entry turning into the heaviest downstroke</li>
+              <li><b style="color:var(--ember)">Arm</b><br>The single warm stroke, tapering into the loop</li>
+              <li><b style="color:var(--mist)">Leg + kick</b><br>Continues out of the loop and flicks forward</li>
+            </ul>
+          </div>
+        </div>        </div>`;
+}
+
+function conceptHTML(c){
+  const k = c.key;
+  return `
+  <section class="concept" id="c-${k}">
+   <div class="wrap">
+    <div class="c-title"><span class="c-num">${c.num} / 03</span><h2>${c.name}</h2></div>
+    <p class="c-tag">${c.tag}</p>
+
+    <div class="grid2">
+      <div class="card stage" data-stage>
+        <span class="label">Logomark · 64-unit grid</span>
+        <button class="grid-toggle" aria-pressed="false">Show construction</button>
+        <div class="gridbg"></div>
+        <div class="hero-mark">
+          ${mark(k,'color')}
+          <svg class="construct" viewBox="0 0 64 64" fill="none" stroke="#FF4A1C" stroke-width=".25" stroke-dasharray="1 1">${construct[k]}</svg>
+        </div>
+      </div>
+      <div class="card white rationale">
+        <div><h4>Rationale</h4><p>${c.rationale}</p></div>
+        <div class="split">
+          <div><h4>Connection to Katla</h4><ul>${c.katla.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+          <div><h4>Connection to the system</h4><ul>${c.system.map(t=>`<li class="cool">${t}</li>`).join('')}</ul></div>
+        </div>
+        <div><h4>Wordmark typeface</h4><p style="font-size:15px">${c.font}</p></div>
+      </div>
+    </div>
+
+    <div class="row r-lockups">
+      <div class="card white lk-card"><span class="label">Horizontal lockup</span>${lockup(k,'color','h',64)}</div>
+      <div class="stackpair">
+        <div class="card dark lk-card"><span class="label">Horizontal · reversed</span>${lockup(k,'color-dark','h',38)}</div>
+        <div class="card lk-card" style="grid-template-columns:1fr 1fr;gap:20px">
+          <span class="label">Stacked lockup · wordmark</span>
+          ${lockup(k,'color','v',30)}
+          <span style="font-size:40px;--wm:${C.basalt};--wm2:#6B7584">${wordHTML[k]}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="variants">
+      <div class="v" style="background:#fff;border:1px solid var(--frost)"><div class="m">${mark(k,'color')}</div>${lockup(k,'color','h',15)}<span class="cap">Full colour</span></div>
+      <div class="v on-dark" style="background:var(--basalt)"><div class="m">${mark(k,'color-dark')}</div>${lockup(k,'color-dark','h',15)}<span class="cap">Full colour · dark</span></div>
+      <div class="v" style="background:var(--ice)"><div class="m">${mark(k,'mono-dark')}</div>${lockup(k,'mono-dark','h',15)}<span class="cap">Mono dark</span></div>
+      <div class="v on-dark" style="background:var(--graphite)"><div class="m">${mark(k,'mono-light')}</div>${lockup(k,'mono-light','h',15)}<span class="cap">Mono light · reversed</span></div>
+      <div class="v" style="background:#FFF4EF"><div class="m">${mark(k,'single')}</div>${lockup(k,'single','h',15)}<span class="cap">Single colour</span></div>
+    </div>
+
+    ${REFINE[k] ? refineHTML(k) : ''}
+
+    <div class="ctx-title"><h3>In context</h3><span class="eyebrow">Favicon · dark header · light docs · package icon</span></div>
+    <div class="ctx">
+      <div class="card fav">
+        <span class="label">Favicon at real size</span>
+        <div>
+          <div class="chrome">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="tab active"><span class="f">${mark(k,'color')}</span>Button · Katla UI</div>
+            <div class="tab"><span class="ph"></span>Pull requests</div>
+          </div>
+          <div class="urlbar"><div>katla-ui.dev/components/button</div></div>
+        </div>
+        <div class="sizes">
+          ${[16,24,32,48].map(s=>`<figure><div class="pair"><span class="l"><span style="display:block;width:${s}px;height:${s}px">${mark(k,'color')}</span></span><span class="d"><span style="display:block;width:${s}px;height:${s}px">${mark(k,'color-dark')}</span></span></div><figcaption>${s}px</figcaption></figure>`).join('')}
+          <figure><div class="pair"><span style="display:block;width:48px;height:48px;padding:0">${appIcon(k,'dark')}</span><span style="display:block;width:48px;height:48px;padding:0">${appIcon(k,'ember')}</span></div><figcaption>app icon</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card app-dark">
+        <header>
+          ${lockup(k,'color-dark','h',19)}
+          <nav><b>Docs</b><span>Components</span><span>Tokens</span></nav>
+          <span class="sp"></span>
+          <span class="search">Search <kbd>⌘K</kbd></span>
+          <span class="btn">Get started</span>
+        </header>
+        <div class="body">
+          <span class="badge"><i></i>v2.4 · New token engine</span>
+          <h5>A calm surface for powerful products.</h5>
+          <p>Components, tokens and patterns that keep teams moving fast without losing control.</p>
+        </div>
+      </div>
+
+      <div class="card docs">
+        <header>${lockup(k,'color','h',17)}<span class="ver">v2.4</span><nav><span>Guides</span><span>Components</span><span>Tokens</span></nav></header>
+        <div class="main">
+          <aside><b>Getting started</b><span>Installation</span><span>Theming</span><b>Components</b><span class="on">Button</span><span>Card</span><span>Dialog</span><span>Input</span></aside>
+          <article>
+            <h6>Button</h6>
+            <p>Buttons trigger actions. Use one primary button per view and let secondary actions recede.</p>
+            <div class="demo"><span class="p">Primary</span><span class="s">Secondary</span><span class="g">Ghost</span></div>
+            <div class="code">import { Button } from <em>"@katla/ui"</em></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="card pkg">
+        <span class="label">npm · Figma library · avatars</span>
+        <div class="npm">
+          <div class="top"><span class="ic">${appIcon(k,'dark')}</span><div><h6>@katla/ui</h6><small>2.4.0 · Public · MIT</small></div></div>
+          <div class="cmd">npm i @katla/ui</div>
+          <div class="stats"><span>48k weekly</span><span>214 components</span></div>
+        </div>
+        <div class="figma">
+          <div class="thumb"><div class="tm">${mark(k,'color')}</div></div>
+          <div class="fcap"><span class="fi">${appIcon(k,'dark')}</span><div>Katla UI: Components<small>Library · Updated 2h ago</small></div></div>
+        </div>
+        <div class="avatars">
+          <span class="av"><span class="m">${mark(k,'color-dark')}</span></span>
+          <span class="av l"><span class="m">${mark(k,'color')}</span></span>
+          <span class="appi">${appIcon(k,'light')}</span>
+          <small>GitHub avatar, light avatar and light app icon</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="assets">
+      <span class="eyebrow">Download SVG</span>
+      <button class="dl" data-dl="${k}|color"><i style="background:linear-gradient(#FF8A3A,#E5310E)"></i>Mark · full colour</button>
+      <button class="dl" data-dl="${k}|color-dark"><i style="background:#EEF2F6"></i>Mark · on dark</button>
+      <button class="dl" data-dl="${k}|mono-dark"><i style="background:#15181D"></i>Mark · mono dark</button>
+      <button class="dl" data-dl="${k}|mono-light"><i style="background:#fff"></i>Mark · mono light</button>
+      <button class="dl" data-dl="${k}|single"><i style="background:#FF4A1C"></i>Mark · single colour</button>
+      <button class="dl" data-dl="${k}|app"><i style="background:#15181D;border-radius:3px"></i>App icon</button>
+      <button class="dl" data-dl="${k}|lockup-h"><i style="background:#5C6675"></i>Horizontal lockup</button>
+      <button class="dl" data-dl="${k}|lockup-v"><i style="background:#5C6675"></i>Stacked lockup</button>
+    </div>
+   </div>
+  </section>`;
+}
+$('#concepts').innerHTML = concepts.map(conceptHTML).join('');
+
+// comparison table
+(function(){
+  const rows = [['small','Legible at 16 px'],['ownable','Distinctive / ownable'],['motion','Sense of upward energy'],['system','Design-system story']];
+  const bar = n => `<span class="score">${[1,2,3,4,5].map(i=>`<i class="${i<=n?(n===5?'hot':'on'):''}"></i>`).join('')}</span>`;
+  let h = `<div class="rh">Direction</div>` + concepts.map(c=>`<div class="ch"><span style="width:28px;height:28px;display:block">${mark(c.key,'color')}</span>${c.num} ${c.name}</div>`).join('');
+  h += `<div class="rh">At 16 px</div>` + concepts.map(c=>`<div class="dk"><span style="width:16px;height:16px;display:block">${mark(c.key,'color-dark')}</span><span style="width:16px;height:16px;display:block">${mark(c.key,'mono-light')}</span><span style="width:16px;height:16px;display:block">${mark(c.key,'single')}</span></div>`).join('');
+  rows.forEach(([key,label]) => { h += `<div class="rh">${label}</div>` + concepts.map(c=>`<div>${bar(c.scores[key])}</div>`).join(''); });
+  h += `<div class="rh">Best when</div>` + [
+    'You want the quietest, most icon-like mark with the clearest ice-over-fire story.',
+    'You want a monogram with personality that people read as “K” straight away.',
+    'You want the most ownable shape and a direct link to layered systems.'
+  ].map(t=>`<div style="font-size:13.5px;color:var(--graphite)">${t}</div>`).join('');
+  $('#compare').innerHTML = h;
+})();
+
+// construction toggle
+document.querySelectorAll('[data-stage]').forEach(st=>{
+  const b = st.querySelector('.grid-toggle');
+  b.addEventListener('click',()=>{
+    const on = st.classList.toggle('show-grid');
+    b.setAttribute('aria-pressed', on); b.textContent = on ? 'Hide construction' : 'Show construction';
+  });
+});
+
+/* ---------- SVG export ---------- */
+const fonts = {
+  a:{family:'Manrope', w1:800, w2:500, ls1:-.035, ls2:.02, gap:.26, t1:'Katla', t2:'UI'},
+  b:{family:'Yellowtail', fam2:'Outfit', w1:400, w2:700, ls1:0, ls2:.06, gap:.5, t1:'atla', t2:'UI', pill:true, glyphK:true, scale1:1.12, swash:true},
+  c:{family:'Plus Jakarta Sans', w1:700, w2:400, ls1:-.04, ls2:-.02, gap:.08, t1:'katla', t2:'uı', tittle:true}
+};
+const cv = document.createElement('canvas').getContext('2d');
+function textW(t, f, size, weight, ls){
+  cv.font = `${weight} ${size}px "${f}"`;
+  return cv.measureText(t).width + ls*size*t.length;
+}
+function lockupSVG(k, layout){
+  const f = fonts[k], r = roles('color'), S = 100;           // font size 100 units
+  const S1 = S*(f.scale1||1), fam2 = f.fam2 || f.family;
+  // script K glyph sizes mirror the CSS (.kg: height .86em, width .905em, margin-right -.1em, inside a 1.12em span)
+  const gH = .86*S1, gWd = .905*S1, kW = f.glyphK ? gWd - .1*S1 : 0;
+  const w1 = kW + textW(f.t1, f.family, S1, f.w1, f.ls1);
+  const s2 = f.pill ? S*.5 : S;
+  let w2 = textW(f.t2, fam2, s2, f.w2, f.ls2);
+  const pillPadX = f.pill ? s2*.62 : 0, pillW = w2 + pillPadX*2;
+  const wordW = w1 + f.gap*S + (f.pill ? pillW : w2);
+  const lean = f.pill ? S*.08 : 0;                             // room for the slanted pill
+  const pad = S*.04;
+  const markSrc = mark(k,'color',{exportMode:true});
+  const inner = markSrc.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  const textBlock = (x, base) => {
+    let t = f.glyphK ? kGlyph(r.word).replace('<svg class="kg"',`<svg x="${x}" y="${base + .1*S1 - gH}" width="${gWd}" height="${gH}" overflow="visible"`) : '';
+    t += `<text x="${x+kW}" y="${base}" font-family="${f.family}, sans-serif" font-size="${S1}" font-weight="${f.w1}" letter-spacing="${f.ls1*S1}" fill="${r.word}">${f.t1}</text>`;
+    if (f.swash){
+      const sx = x + .4*S1, sw = w1 - .4*S1 + .18*S1, sy = base + .1*S1 - .22*S;
+      t += `<svg x="${sx}" y="${sy}" width="${sw}" height="${.22*S}" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="${SWASH}" fill="${r.word2}"/></svg>`;
+    }
+    const x2 = x + w1 + f.gap*S;
+    if (f.pill){
+      const ph = s2*1.42, py = base - S*.36 - ph/2, cy = py + ph/2;
+      const sk = f.glyphK ? ` transform="translate(${x2+pillW/2} ${cy}) skewX(-12) translate(${-(x2+pillW/2)} ${-cy})"` : '';
+      t += `<g${sk}><rect x="${x2}" y="${py}" width="${pillW}" height="${ph}" rx="${ph/2}" fill="none" stroke="${r.word2}" stroke-width="${s2*.15}"/>`;
+      t += `<text x="${x2+pillPadX}" y="${cy+s2*.36}" font-family="${fam2}, sans-serif" font-size="${s2}" font-weight="${f.w2}" letter-spacing="${f.ls2*s2}" fill="${r.word2}">${f.t2}</text></g>`;
+    } else {
+      t += `<text x="${x2}" y="${base}" font-family="${f.family}, sans-serif" font-size="${S}" font-weight="${f.w2}" letter-spacing="${f.ls2*S}" fill="${r.word2}">${f.t2}</text>`;
+      if (f.tittle){ const ux = x2 + textW("u", f.family, S, f.w2, f.ls2); t += `<circle cx="${(ux + .1125*S).toFixed(2)}" cy="${base - .69*S}" r="${.065*S}" fill="${C.ember}"/>`; }
+    }
+    return t;
+  };
+  if (layout==='h'){
+    const m = S*1.18, gap = S*.36, W = Math.ceil(m + gap + wordW + lean + pad), H = Math.ceil(m);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><svg x="0" y="0" width="${m}" height="${m}" viewBox="0 0 64 64">${inner}</svg>${textBlock(m+gap, H/2 + S*.36)}</svg>`;
+  }
+  const m = S*1.9, gap = S*.42, W = Math.ceil(Math.max(m, wordW + lean) + pad*2), H = Math.ceil(m + gap + S*.76);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><svg x="${(W-m)/2}" y="0" width="${m}" height="${m}" viewBox="0 0 64 64">${inner}</svg>${textBlock((W-wordW-lean)/2, m+gap+S*.72)}</svg>`;
+}
+function download(name, svg){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-dl]'); if(!b) return;
+  const [k, what] = b.dataset.dl.split('|');
+  const name = concepts.find(c=>c.key===k).name.toLowerCase().replace(/\s+/g,'-');
+  let svg;
+  if (what==='app') svg = appIcon(k,'dark').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/id="([a-z]{1,2})-k\d+"/g,'id="$1-k"').replace(/#([a-z]{1,2})-k\d+/g,'#$1-k');
+  else if (what.startsWith('lockup')) svg = lockupSVG(k, what==='lockup-h'?'h':'v');
+  else svg = mark(k, what, {exportMode:true});
+  download(`katla-ui-${name}-${what}.svg`, svg);
+});
+</script>
+</body>
+</html>
